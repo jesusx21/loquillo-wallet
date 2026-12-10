@@ -14,3 +14,10 @@ class InvalidTransactionAmount(DomainError):
         message = f"Invalid transaction amount: {amount}"
 
         super().__init__(message, amount=amount)
+
+
+class EmailAlreadyUsed(DomainError):
+    def __init__(self, email: str):
+        message = f"Email already used: {email}"
+
+        super().__init__(message, email=email)
