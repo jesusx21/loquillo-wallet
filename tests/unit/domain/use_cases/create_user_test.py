@@ -20,7 +20,8 @@ class TestCreateUser(TestCase):
             CRUD(self.database),
             'Jon',
             'Doe',
-            'jon.doe@example.com'
+            'jon.doe@example.com',
+            'P4ssword'
         )
 
     async def test_create_user(self):

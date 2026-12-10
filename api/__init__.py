@@ -1,6 +1,8 @@
 from __future__ import annotations
 from typing import TYPE_CHECKING
 
+from .v1.sign_up import SignUp
+
 if TYPE_CHECKING:
     from app.app import LoquilloWallet
 
@@ -12,4 +14,6 @@ class LoquilloWalletAPI:
         self.__crud = app.get_crud()
 
     def install(self):
-        pass
+        signUp = SignUp(self.__database, self.__crud)
+
+        self.__app.register_resource('sign-up', signUp)
