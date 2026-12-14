@@ -63,6 +63,21 @@ make install-dev
 make install-prod
 ```
 
+To install one package and record its installed version, select the appropriate
+dependency file:
+
+```bash
+make install 'fastapi[standard]'  # requirements/common.txt
+make install-dev pytest          # requirements/dev.txt
+make install-prod uvicorn        # requirements/production.txt
+```
+
+Use a package name with optional extras, one package at a time. Quote names with
+extras to prevent the shell from interpreting brackets. Existing entries in the
+selected file are updated instead of duplicated. Run the commands without a
+package to install the existing project dependencies as before. If overriding
+`PIP`, make sure it installs into the same environment as `PYTHON`.
+
 With `pyenv`:
 
 ```bash
@@ -77,6 +92,7 @@ make install-dev
 - `make install-prod` — installs the runtime dependencies only.
 - `make install-dev` — installs the development dependencies from `requirements/dev.txt`.
 - `make run` — starts the app entrypoint.
+- `make start-dev` — starts the ASGI server with automatic reload.
 - `make test` — runs the project test suite with `nose2`.
 - `make lint` — runs `flake8` to check style and errors.
 - `make lint-fixes` — shows the linting command to review manually.

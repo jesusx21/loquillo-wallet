@@ -63,3 +63,17 @@ class UserNotFound(NotFound):
 class TransactionNotBalanced(DatabaseError):
     def __init__(self):
         super().__init__(message='Transaction not balanced')
+
+
+class EmailAlreadyExists(DatabaseError):
+    def __init__(self, email: str):
+        super().__init__(
+            message=f'Email already exists: {email}',
+            field='email',
+            value=email
+        )
+
+
+class InvalidData(DatabaseError):
+    def __init__(self, message: str | None = None,):
+        super().__init__(message=message or 'Invalid data')
