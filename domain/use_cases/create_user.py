@@ -1,18 +1,29 @@
 from database.stores import Database
+from database.stores.errors import EmailAlreadyExists
 from domain.crud import CRUD
 from domain.entities import User
 from domain.entities.wallet import WalletType
 from domain.errors import CouldNotCreateUser
+from domain.use_cases.errors import EmailAlreadyUsed
 
 
 class CreateUser:
-    def __init__(self, database: Database, crud: CRUD, names: str, last_names: str, email: str):
+    def __init__(
+        self,
+        database: Database,
+        crud: CRUD,
+        names: str,
+        last_names: str,
+        email: str,
+        password: str
+    ):
         self.__database = database
         self.__crud = crud
 
         self.__names = names
         self.__last_names = last_names
         self.__email = email
+        self.__password = password
 
     async def execute(self):
         async with self.__database.transacting() as database:
@@ -36,8 +47,12 @@ class CreateUser:
             email=self.__email
         )
 
+        user.add_password(self.__password)
+
         try:
             return await self.__database.users.create(user)
+        except EmailAlreadyExists as error:
+            raise EmailAlreadyUsed(email=self.__email) from error
         except Exception as error:
             raise CouldNotCreateUser(cause=error) from error
 

@@ -1,9 +1,15 @@
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
 from sqlalchemy.ext.asyncio import create_async_engine
 
 from .errors import UnsupportedDatabaseDriverName
 from .memory import InMemoryDatabase
 from .sql import SQLDatabase, SQLTransactionDatabase
-from app.config import Config
+
+if TYPE_CHECKING:
+    from app.config import Config
 
 type Database = InMemoryDatabase | SQLDatabase | SQLTransactionDatabase
 

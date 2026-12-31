@@ -2,3 +2,7 @@ asyncpg==0.31.0
 greenlet==3.5.5
 psycopg==3.3.4
 SQLAlchemy==2.0.52
+uvicorn[standard]==0.56.0
+falcon==4.4.0
+orjson==3.13.0
+jsonschema==4.26.0
